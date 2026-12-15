@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Healer Report - CarWale Tata Punch</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#222}
+table{border-collapse:collapse;width:100%;margin-bottom:24px}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;font-size:14px}
+th{background:#f3f3f3}
+.healed{background:#fff4d6}.passed{background:#e8f6ea}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<h1>Healer Report: capture fuel and engine details for the first Tata Punch variant</h1>
+<p>Date: 2026-12-10 | Application: CarWale | URL: https://www.carwale.com/ | Browser: Chromium (Playwright) | Desktop</p>
+<p>Summary: 14 steps replayed, 11 passed unchanged, 3 healed, 0 failed; final spec run 3/3 passed. Timings were measured in the replay script; the recorded-timing tool and build/HealerTemplate.html were not available, so this report uses a simplified layout.</p>
+
+<h2>Replay steps (final run, page-object locators)</h2>
+<table>
+<tr><th>#</th><th>Step</th><th>Test data / result</th><th>Time</th><th>Status</th></tr>
+<tr class="passed"><td>1</td><td>Navigate to home</td><td>https://www.carwale.com/</td><td>441ms</td><td>Passed</td></tr>
+<tr class="passed"><td>2</td><td>Search box visible</td><td>placeholder "Search"</td><td>110ms</td><td>Passed</td></tr>
+<tr class="healed"><td>3</td><td>Type search text</td><td>"Tata Punch" via pressSequentially</td><td>1131ms</td><td>Healed</td></tr>
+<tr class="passed"><td>4</td><td>Suggestion visible</td><td>1 match</td><td>41ms</td><td>Passed</td></tr>
+<tr class="passed"><td>5</td><td>Click suggestion</td><td>-</td><td>135ms</td><td>Passed</td></tr>
+<tr class="healed"><td>6</td><td>Verify model heading</td><td>h1 "Tata Punch" (/tata-cars/punch/)</td><td>916ms</td><td>Healed</td></tr>
+<tr class="passed"><td>7</td><td>Click Variants</td><td>title "Punch Variants"</td><td>56ms</td><td>Passed</td></tr>
+<tr class="healed"><td>8</td><td>Variant table visible</td><td>"Tata Punch Variant Prices"</td><td>5ms</td><td>Healed</td></tr>
+<tr class="passed"><td>9</td><td>Open first variant</td><td>Punch Smart (/tata-cars/punch/smart/)</td><td>231ms</td><td>Passed</td></tr>
+<tr class="passed"><td>10</td><td>Verify variant heading</td><td>"Tata Punch Smart"</td><td>446ms</td><td>Passed</td></tr>
+<tr class="passed"><td>11</td><td>Open Specs &amp; Features</td><td>-</td><td>2078ms</td><td>Passed</td></tr>
+<tr class="passed"><td>12</td><td>Specification heading</td><td>-</td><td>136ms</td><td>Passed</td></tr>
+<tr class="passed"><td>13</td><td>Read Fuel Type</td><td>Petrol</td><td>21ms</td><td>Passed</td></tr>
+<tr class="passed"><td>14</td><td>Read Engine</td><td>1199 cc, 3 Cylinders Inline, 4 Valves/Cylinder, DOHC</td><td>13ms</td><td>Passed</td></tr>
+</table>
+
+<h2>Locator changes (pages/CarWale/carWalePage.ts)</h2>
+<table>
+<tr><th>#</th><th>Location</th><th>Old</th><th>New</th><th>Reason</th></tr>
+<tr><td>1</td><td>openTataPunch, heading check</td><td><code>getByRole('heading', { name: 'Tata Safari', exact: true })</code></td><td><code>getByRole('heading', { name: 'Tata Punch', exact: true, level: 1 })</code></td><td>Wrong model; Safari heading never exists. Healed.</td></tr>
+<tr><td>2</td><td>constructor, variantTable</td><td><code>getByRole('table', { name: 'Tata Punch Variant Amounts' })</code></td><td><code>getByRole('table', { name: 'Tata Punch Variant Prices' })</code></td><td>Table caption is "Variant Prices". Healed.</td></tr>
+<tr><td>3</td><td>openTataPunch, search input</td><td><code>search.fill('Tata Punch')</code></td><td><code>search.pressSequentially('Tata Punch', { delay: 50 })</code></td><td>fill() did not render suggestions in the replay browser. Healed.</td></tr>
+</table>
+
+<p>Final verification: <code>npx playwright test carwale-tata-punch.spec.ts --project=chromium --repeat-each=3</code> gave 3 passed, 0 failed.</p>
+</body>
+</html>
