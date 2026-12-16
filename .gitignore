@@ -8,6 +8,4 @@ node_modules/
 /playwright/.auth/
 /playwright-report-*/
 /tested_scenario_reports/
-
-# Copilot agents
 /.github/agents/
