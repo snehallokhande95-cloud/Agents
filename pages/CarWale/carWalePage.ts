@@ -44,7 +44,7 @@ export class CarWalePage {
 
   /** Search for Tata Punch and open the exact result. */
   async openTataPunch() {
-    await this.page.goto('https://www.carwale.com/');
+    await this.page.goto('/');
     await expect(this.search).toBeVisible({ timeout: 10000 });
     // fill() does not fire key events, so the suggestion list may not render.
     await this.search.pressSequentially('Tata Punch', { delay: 50 });
@@ -81,7 +81,7 @@ export class CarWalePage {
 
   /** Open the CarWale home page and confirm the search bar is usable. */
   async openHomePage() {
-    await this.page.goto('https://www.carwale.com/');
+    await this.page.goto('/');
     await expect(this.page).toHaveURL(/carwale\.com/);
     await expect(this.search).toBeVisible({ timeout: 10000 });
     await expect(this.search).toBeEnabled();
