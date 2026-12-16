@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ main, master ]
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0/10 * * * *'
 jobs:
   test:
     timeout-minutes: 60
@@ -32,3 +32,11 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 30
+
+    - uses: actions/upload-artifact@v7.0.2
+      if: ${{ failure() }}
+      with:
+        name: test-results
+        path: test-results/
+        retention-days: 14
+        if-no-files-found: ignore
